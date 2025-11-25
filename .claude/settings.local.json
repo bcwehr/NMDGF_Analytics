@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node test-parse.js:*)",
+      "Bash(node process/parse-draw-csv-v2.js:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

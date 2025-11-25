@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "download": "node download/fetch-draw-data.js",
-    "process": "node process/parse-excel.js",
+    "convert": "node process/parse-excel.js",
+    "parse": "node process/parse-draw-csv.js",
     "validate": "node validate/check-data.js",
+    "process": "npm run convert && npm run parse",
     "pipeline": "npm run download && npm run process && npm run validate"
   },
   "dependencies": {

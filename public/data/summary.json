@@ -1,0 +1,16 @@
+{
+  "totalHunts": 574,
+  "bySpecies": {
+    "pronghorn": 153,
+    "bby": 22,
+    "bhs": 4,
+    "der": 337,
+    "ibx": 7,
+    "javelina": 5,
+    "orx": 46
+  },
+  "byYear": {
+    "2025": 574
+  },
+  "lastUpdated": "2025-11-25T23:54:39.172Z"
+}
