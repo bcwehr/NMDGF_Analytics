@@ -70,10 +70,49 @@ Each hunt in New Mexico is defined by multiple variables:
 ## Common Tasks
 
 ### Working with Data Processing
-- Scripts are located in `/scripts/`
-- Raw data goes in `/data/raw/`
-- Processed output goes in `/public/data/`
-- Always validate data after processing
+
+#### Directory Structure
+```
+data/
+├── raw/
+│   ├── excel/           # Raw Excel draw odds files
+│   ├── pdf/             # Raw PDF harvest reports
+│   └── .gitkeep
+└── processed/
+    └── csv/             # Converted CSV files
+
+scripts/
+├── package.json         # Script dependencies (xlsx, axios, cheerio, csv-parse)
+├── download/
+│   └── fetch-draw-data.js    # Downloads Excel files from NMDGF
+├── process/
+│   └── parse-excel.js        # Converts Excel → CSV
+└── validate/
+    └── check-data.js          # Validates processed data
+```
+
+#### Data Processing Workflow
+1. **Download**: Run `cd scripts && npm run download` to fetch Excel files
+2. **Convert**: Run `npm run process` to convert Excel → CSV
+3. **Parse**: Process CSV files into Hunt JSON format
+4. **Validate**: Run `npm run validate` to check data quality
+5. **Deploy**: Processed JSON files go to `public/data/`
+
+#### Current Data Files
+- **Draw Odds**: `2025CompleteReport.xlsx` (252KB) - Contains Pronghorn, Elk, Deer, etc.
+- **Harvest Reports**:
+  - 2024-2025 Deer (330KB PDF)
+  - 2024-2025 Oryx (22KB PDF)
+  - 2024-2025 Pronghorn (228KB PDF)
+
+#### CSV Structure (Draw Odds)
+Converted CSV contains columns:
+- Hunt Code (e.g., ANT-1-101 for Antelope Unit 1)
+- Unit/Description
+- Bag Limit (ES = either sex, MB = male/buck)
+- Licenses available
+- Applicant counts (1st, 2nd, 3rd choice) by Resident/Non-Resident/Outfitter
+- Draw success percentages
 
 ### Adding New Hunt Variables
 1. Update TypeScript types in `/src/types/hunt.ts`
@@ -101,10 +140,27 @@ Each hunt in New Mexico is defined by multiple variables:
 - **Maintainable**: Plan for annual data updates
 
 ## Data Sources
-- NMDGF Draw Reports (PDF)
-- NMDGF Harvest Reports (PDF)
-- NMDGF Website data
-- Potential CSV exports
+
+### Draw Odds Data (Excel/CSV)
+- **Source**: https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/how-new-mexico-draw-works/
+- **Format**: Excel (.xlsx) files with draw statistics
+- **Years Available**: 2023, 2024, 2025 (and likely earlier years)
+- **Content**:
+  - Hunt codes and unit descriptions
+  - Application counts by preference (1st, 2nd, 3rd choice)
+  - Broken down by Resident, Non-Resident, Outfitter
+  - Tags available and draw percentages
+  - Organized by species (Pronghorn, Elk, Deer, etc.)
+
+### Harvest Reports (PDF)
+- **Source**: https://wildlife.dgf.nm.gov/downloads/harvest/
+- **Format**: PDF reports by species and year
+- **Content**:
+  - Harvest success rates
+  - Days hunted
+  - Trophy quality statistics
+  - Unit-level harvest data
+- **Current Files**: 2024-2025 Deer, Oryx, Pronghorn harvest reports
 
 ## Future Enhancements
 - User accounts and saved preferences

@@ -1,0 +1,22 @@
+{
+  "name": "nm-hunt-data-scripts",
+  "version": "1.0.0",
+  "description": "Data processing scripts for NMDGF hunt data",
+  "type": "module",
+  "scripts": {
+    "download": "node download/fetch-draw-data.js",
+    "process": "node process/parse-excel.js",
+    "validate": "node validate/check-data.js",
+    "pipeline": "npm run download && npm run process && npm run validate"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "cheerio": "^1.0.0-rc.12",
+    "xlsx": "^0.18.5",
+    "csv-parse": "^5.5.6",
+    "csv-stringify": "^6.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0"
+  }
+}
