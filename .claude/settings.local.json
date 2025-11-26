@@ -8,7 +8,12 @@
       "Bash(curl:*)",
       "Bash(npm run convert:*)",
       "Bash(for file in ../data/raw/excel/*.xlsx)",
-      "Bash(done)"
+      "Bash(done)",
+      "WebFetch(domain:wildlife.dgf.nm.gov)",
+      "Bash(xargs -I{} sh -c 'echo \"\"\"\"$(stat -c%s {} | numfmt --to=iec-i --suffix=B --format=\"\"\"\"%-8s\"\"\"\") $(basename \"\"\"\"{}\"\"\"\")\"\"\"\"')",
+      "Bash(sort:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []
