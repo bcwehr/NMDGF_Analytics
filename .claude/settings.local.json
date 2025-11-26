@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "Bash(node test-parse.js:*)",
-      "Bash(node process/parse-draw-csv-v2.js:*)"
+      "Bash(node process/parse-draw-csv-v2.js:*)",
+      "Bash(node:*)",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(npm run convert:*)",
+      "Bash(for file in ../data/raw/excel/*.xlsx)",
+      "Bash(done)"
     ],
     "deny": [],
     "ask": []
