@@ -1,18 +1,25 @@
 {
-  "totalHunts": 1731,
+  "totalHunts": 2044,
+  "mergedHunts": 0,
+  "drawOnlyHunts": 1731,
+  "harvestOnlyHunts": 313,
+  "byYear": {
+    "2019": 8,
+    "2020": 8,
+    "2021": 297,
+    "2023": 578,
+    "2024": 579,
+    "2025": 574
+  },
   "bySpecies": {
-    "pronghorn": 471,
     "bby": 66,
     "bhs": 12,
     "der": 1008,
     "ibx": 21,
     "javelina": 15,
-    "orx": 138
+    "orx": 138,
+    "pronghorn": 471,
+    "elk": 313
   },
-  "byYear": {
-    "2023": 578,
-    "2024": 579,
-    "2025": 574
-  },
-  "lastUpdated": "2025-11-26T00:03:39.752Z"
+  "lastUpdated": "2025-11-26T01:17:52.170Z"
 }

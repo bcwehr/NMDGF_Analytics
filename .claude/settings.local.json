@@ -13,7 +13,12 @@
       "Bash(xargs -I{} sh -c 'echo \"\"\"\"$(stat -c%s {} | numfmt --to=iec-i --suffix=B --format=\"\"\"\"%-8s\"\"\"\") $(basename \"\"\"\"{}\"\"\"\")\"\"\"\"')",
       "Bash(sort:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(timeout 30 node:*)",
+      "Bash(npm run merge:*)",
+      "Bash(cat:*)"
     ],
     "deny": [],
     "ask": []

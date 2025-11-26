@@ -1,0 +1,20 @@
+{
+  "totalRecords": 2447,
+  "bySpecies": {
+    "elk": 317,
+    "pronghorn": 930,
+    "mule-deer": 1106,
+    "ibex": 10,
+    "javelina": 7,
+    "oryx": 77
+  },
+  "byYear": {
+    "2019": 319,
+    "2020": 334,
+    "2021": 861,
+    "2024": 933
+  },
+  "avgSuccessRate": "49.18",
+  "avgSatisfaction": "3.61",
+  "lastUpdated": "2025-11-26T01:44:48.505Z"
+}

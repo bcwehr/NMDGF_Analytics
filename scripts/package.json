@@ -7,16 +7,20 @@
     "download": "node download/fetch-draw-data.js",
     "convert": "node process/parse-excel.js",
     "parse": "node process/parse-draw-csv.js",
+    "parse-pdfs": "node process/parse-pdf-harvest.js",
+    "merge": "node process/merge-hunt-data.js",
     "validate": "node validate/check-data.js",
     "process": "npm run convert && npm run parse",
+    "process-all": "npm run convert && npm run parse && npm run parse-pdfs && npm run merge",
     "pipeline": "npm run download && npm run process && npm run validate"
   },
   "dependencies": {
     "axios": "^1.7.2",
     "cheerio": "^1.0.0-rc.12",
-    "xlsx": "^0.18.5",
     "csv-parse": "^5.5.6",
-    "csv-stringify": "^6.4.6"
+    "csv-stringify": "^6.4.6",
+    "pdf2json": "^3.1.4",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/node": "^20.14.0"
